@@ -3,7 +3,6 @@ package com.example.apiCrud.exceptions;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.ErrorResponse;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -14,13 +13,13 @@ import java.util.Map;
 @ControllerAdvice
 public class ExcepcionesGlobales {
 
-    // 🔴 404 - Recurso no encontrado
+    // 404
     @ExceptionHandler(RecursosNoEncontradosException.class)
-    public ResponseEntity<ErrorResponse> handleNotFound(
+    public ResponseEntity<ApiError> handleNotFound(
             RecursosNoEncontradosException ex,
             HttpServletRequest request) {
 
-        ErrorResponse error = new ErrorResponse(
+        ApiError error = new ApiError(
                 HttpStatus.NOT_FOUND.value(),
                 "Recurso no encontrado",
                 ex.getMessage(),
@@ -30,7 +29,7 @@ public class ExcepcionesGlobales {
         return new ResponseEntity<>(error, HttpStatus.NOT_FOUND);
     }
 
-    // 🔴 400 - Errores de validación
+    // errores de validacion
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<?> handleValidationErrors(
             MethodArgumentNotValidException ex,
@@ -42,23 +41,22 @@ public class ExcepcionesGlobales {
                         errores.put(error.getField(), error.getDefaultMessage())
                 );
 
-        ErrorResponse errorResponse = new ErrorResponse(
+        ApiError error = new ApiError(
                 HttpStatus.BAD_REQUEST.value(),
                 "Error de validación",
                 errores.toString(),
                 request.getRequestURI()
         );
 
-        return new ResponseEntity<>(errorResponse, HttpStatus.BAD_REQUEST);
+        return new ResponseEntity<>(error, HttpStatus.BAD_REQUEST);
     }
 
-    // 🔴 500 - Error general
     @ExceptionHandler(Exception.class)
-    public ResponseEntity<ErrorResponse> handleGeneralException(
+    public ResponseEntity<ApiError> handleGeneralException(
             Exception ex,
             HttpServletRequest request) {
 
-        ErrorResponse error = new ErrorResponse(
+        ApiError error = new ApiError(
                 HttpStatus.INTERNAL_SERVER_ERROR.value(),
                 "Error interno del servidor",
                 ex.getMessage(),

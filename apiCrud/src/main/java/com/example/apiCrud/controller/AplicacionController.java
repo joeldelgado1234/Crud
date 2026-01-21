@@ -1,10 +1,12 @@
 package com.example.apiCrud.controller;
 
+import com.example.apiCrud.dto.EstudianteActualizacionDTO;
 import com.example.apiCrud.model.Estudiante;
 import com.example.apiCrud.service.EstudianteService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -15,34 +17,59 @@ import java.util.List;
 public class AplicacionController {
 
     @Autowired
-    private EstudianteService estudianteService;
+    private EstudianteService service;
 
     @GetMapping
-    public List<Estudiante>listar(){
-         return estudianteService.listarEstudiantes();
+    public ResponseEntity<List<Estudiante>> listar() {
+        return ResponseEntity.ok(service.listarEstudiantes());
     }
 
-    @GetMapping("/{cedula}")
-    public Estudiante obtenerEstudiantePorCedula(@PathVariable String cedula){
-        return estudianteService.obtenerEstufiantePorCedula(cedula);
-    }
-
-    @PutMapping("/{id}")
-    public Estudiante actualizarEstudiante(@PathVariable Long id,@Valid @RequestBody Estudiante estudiante){
-        return estudianteService.actualizarEstudiante(id, estudiante);
+    @GetMapping("/cedula/{cedula}")
+    public ResponseEntity<Estudiante> obtenerPorCedula(
+            @PathVariable String cedula) {
+        return ResponseEntity.ok(service.obtenerEstudiantePorCedula(cedula));
     }
 
     @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
-    public Estudiante guardarEstudiante(@Valid @RequestBody Estudiante estudiante){
-        return estudianteService.guardarEstudiante(estudiante);
+    public ResponseEntity<Estudiante> crear(
+            @Valid @RequestBody Estudiante estudiante) {
+        return new ResponseEntity<>(
+                service.guardarEstudiante(estudiante),
+                HttpStatus.CREATED
+        );
     }
 
-    @DeleteMapping("/{cedula}")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void eliminarEstudiantePorCedula(@PathVariable String cedula) {
-        estudianteService.EliminarEstudiantePorCedula(cedula);
+
+
+    @PatchMapping("/cedula/{cedula}")
+    public ResponseEntity<Estudiante> actualizarPorCedula(
+            @PathVariable String cedula,
+            @RequestBody EstudianteActualizacionDTO dto) {
+
+        return ResponseEntity.ok(
+                service.actualizarPorCedula(cedula, dto)
+        );
     }
 
+
+
+    @DeleteMapping("/cedula/{cedula}")
+    public ResponseEntity<Void> eliminar(
+            @PathVariable String cedula) {
+
+        service.eliminarEstudiantePorCedula(cedula);
+        return ResponseEntity.noContent().build();
+    }
+
+    //  put alternativo por ID (uso interno)
+    @PutMapping("/{id}")
+    public ResponseEntity<Estudiante> actualizarPorId(
+            @PathVariable Long id,
+            @Valid @RequestBody Estudiante estudiante) {
+
+        return ResponseEntity.ok(
+                service.actualizarPorId(id, estudiante)
+        );
+    }
 
 }

@@ -1,11 +1,8 @@
 package com.example.apiCrud.exceptions;
 
-import lombok.Getter;
-
 import java.time.LocalDateTime;
 
-@Getter
-public class ErrorResponse {
+public class ApiError {
 
     private LocalDateTime timestamp;
     private int status;
@@ -13,7 +10,7 @@ public class ErrorResponse {
     private String message;
     private String path;
 
-    public ErrorResponse(int status, String error, String message, String path) {
+    public ApiError(int status, String error, String message, String path) {
         this.timestamp = LocalDateTime.now();
         this.status = status;
         this.error = error;
@@ -21,4 +18,9 @@ public class ErrorResponse {
         this.path = path;
     }
 
+    public LocalDateTime getTimestamp() { return timestamp; }
+    public int getStatus() { return status; }
+    public String getError() { return error; }
+    public String getMessage() { return message; }
+    public String getPath() { return path; }
 }

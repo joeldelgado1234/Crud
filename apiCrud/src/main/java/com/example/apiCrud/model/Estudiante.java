@@ -29,10 +29,10 @@ public class Estudiante {
     @Size(min=3, max=50)
     private String apellido;
 
+    @NotNull(message = "La edad es obligatoria")
     @Min(value = 0, message = "La edad no puede ser negativa")
-    @Max(value = 102, message = "La edad no puede ser mayor a 150")
-    @NotBlank
-    private int edad;
+    @Max(value = 102, message = "La edad no puede ser mayor a 102")
+    private Integer edad;
 
     @Email(message = "El correo electrónico no es válido")
     @NotBlank(message = "El correo electrónico no puede estar vacío")
