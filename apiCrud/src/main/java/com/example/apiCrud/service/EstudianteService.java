@@ -3,7 +3,6 @@ package com.example.apiCrud.service;
 import com.example.apiCrud.dto.EstudianteActualizacionDTO;
 import com.example.apiCrud.exceptions.RecursosNoEncontradosException;
 import com.example.apiCrud.model.Estudiante;
-import com.example.apiCrud.repository.EstudianteRepository;
 import com.example.apiCrud.repository.IEstudianteRepository;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;

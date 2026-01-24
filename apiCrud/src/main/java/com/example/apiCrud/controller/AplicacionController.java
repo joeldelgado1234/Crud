@@ -19,6 +19,12 @@ public class AplicacionController {
     @Autowired
     private EstudianteService service;
 
+    // inyeccion por constructor
+    //private final IEstudianteService service;
+    //public AplicacionController(IEstudianteService service) {
+    //    this.service = service;
+    //}
+
     @GetMapping
     public ResponseEntity<List<Estudiante>> listar() {
         return ResponseEntity.ok(service.listarEstudiantes());
@@ -39,8 +45,6 @@ public class AplicacionController {
         );
     }
 
-
-
     @PatchMapping("/cedula/{cedula}")
     public ResponseEntity<Estudiante> actualizarPorCedula(
             @PathVariable String cedula,
@@ -50,8 +54,6 @@ public class AplicacionController {
                 service.actualizarPorCedula(cedula, dto)
         );
     }
-
-
 
     @DeleteMapping("/cedula/{cedula}")
     public ResponseEntity<Void> eliminar(
